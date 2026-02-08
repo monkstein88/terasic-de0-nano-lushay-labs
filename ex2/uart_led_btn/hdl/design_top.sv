@@ -15,6 +15,7 @@ module design_top #(
 // Internal (helper) signals:
 wire arst_n; // Asynchronous reset (active low) - synchronized (filtered) version of the reset button input
 wire btn_n; // Debounced User button (active low) - this will be used to control the UART transmission, sending an ASCII character when pressed
+wire btn_pulse; // This is the button input debounced - btn_n - generating pulse 
 
 logic uart_rx_ready = 1'b0; // UART received data ready flag
 logic [7:0] uart_rx_data; // Buffer to hold the received UART data
@@ -44,6 +45,18 @@ debounce #(
   .deb_o(btn_n) // Debounced button output (active low)
 );
 
+
+edge_detect #(
+  .IN_EDGE_TYPE(1'b0), // Generate Edge Pulses: on Falling-edge input 
+  .OUT_PULSE_EXTEND(10), // Extend the Edge Pulses: for 10 CLK cycles
+  .OUT_PULSE_IGNORE_RST(1'b0) // IGNORES RST WHEN OUTPUTING PULSE: NO (do not ignore the reset) 
+) edge_detect_inst (
+  .clk_i(EXTCLK_i),
+  .arst_n_i(arst_n),
+  .din_i(btn_n),
+  .dpulse_o(btn_pulse)
+);
+
 // Instantiate the UART communication module:
 uart_com #(
   .CLK_FREQ(EXT_CLK_FREQ_HZ),
@@ -67,7 +80,7 @@ always_ff @(posedge EXTCLK_i or negedge arst_n) begin
     uart_tx_start <= 1'b0;
     uart_tx_data <= 8'h41; // Reset to 'A' on reset
   end else begin
-    if (btn_n == 1'b0 && uart_tx_busy == 1'b0) begin // Button pressed and UART not busy
+    if (btn_pulse == 1'b1 && uart_tx_busy == 1'b0) begin // Button pressed (generated a '1' pulse) and UART is not busy
       uart_tx_start <= 1'b1; // Start transmission
       if(uart_tx_data == 8'h5A) begin
         uart_tx_data <= 8'h41; // Wrap around to 'A' after 'Z'

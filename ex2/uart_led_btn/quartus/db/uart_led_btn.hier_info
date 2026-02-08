@@ -1,17 +1,17 @@
 |design_top
-EXTCLK_i => EXTCLK_i.IN2
+EXTCLK_i => EXTCLK_i.IN3
 KEY_i[0] => KEY_i[0].IN1
 KEY_i[1] => KEY_i[1].IN1
 UART_RX_i => uart_com:uart_com_inst.uart_rx_i
-UART_TX_o << uart_com:uart_com_inst.uart_tx_o
-LEDG_o[0] << LEDG_o[0]~reg0.DB_MAX_OUTPUT_PORT_TYPE
-LEDG_o[1] << LEDG_o[1]~reg0.DB_MAX_OUTPUT_PORT_TYPE
-LEDG_o[2] << LEDG_o[2]~reg0.DB_MAX_OUTPUT_PORT_TYPE
-LEDG_o[3] << LEDG_o[3]~reg0.DB_MAX_OUTPUT_PORT_TYPE
-LEDG_o[4] << LEDG_o[4]~reg0.DB_MAX_OUTPUT_PORT_TYPE
-LEDG_o[5] << LEDG_o[5]~reg0.DB_MAX_OUTPUT_PORT_TYPE
-LEDG_o[6] << LEDG_o[6]~reg0.DB_MAX_OUTPUT_PORT_TYPE
-LEDG_o[7] << LEDG_o[7]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+UART_TX_o <= uart_com:uart_com_inst.uart_tx_o
+LEDG_o[0] <= LEDG_o[0]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+LEDG_o[1] <= LEDG_o[1]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+LEDG_o[2] <= LEDG_o[2]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+LEDG_o[3] <= LEDG_o[3]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+LEDG_o[4] <= LEDG_o[4]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+LEDG_o[5] <= LEDG_o[5]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+LEDG_o[6] <= LEDG_o[6]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+LEDG_o[7] <= LEDG_o[7]~reg0.DB_MAX_OUTPUT_PORT_TYPE
 
 
 |design_top|reset_sync:reset_sync_inst
@@ -21,28 +21,28 @@ synced_rst_o <= async_rst_i.DB_MAX_OUTPUT_PORT_TYPE
 
 
 |design_top|debounce:debounce_btn_inst
-arst_n_i => deb_counter[0].ACLR
-arst_n_i => deb_counter[1].ACLR
-arst_n_i => deb_counter[2].ACLR
-arst_n_i => deb_counter[3].ACLR
-arst_n_i => deb_counter[4].ACLR
-arst_n_i => deb_counter[5].ACLR
-arst_n_i => deb_counter[6].ACLR
-arst_n_i => deb_counter[7].ACLR
-arst_n_i => deb_counter[8].ACLR
-arst_n_i => deb_counter[9].ACLR
-arst_n_i => deb_counter[10].ACLR
-arst_n_i => deb_counter[11].ACLR
-arst_n_i => deb_counter[12].ACLR
-arst_n_i => deb_counter[13].ACLR
-arst_n_i => deb_counter[14].ACLR
-arst_n_i => deb_counter[15].ACLR
-arst_n_i => deb_counter[16].ACLR
-arst_n_i => deb_counter[17].ACLR
-arst_n_i => deb_counter[18].ACLR
 arst_n_i => deb_o~reg0.PRESET
 arst_n_i => deb_sync_1.PRESET
 arst_n_i => deb_sync_0.ACLR
+arst_n_i => deb_counter[0].ENA
+arst_n_i => deb_counter[18].ENA
+arst_n_i => deb_counter[17].ENA
+arst_n_i => deb_counter[16].ENA
+arst_n_i => deb_counter[15].ENA
+arst_n_i => deb_counter[14].ENA
+arst_n_i => deb_counter[13].ENA
+arst_n_i => deb_counter[12].ENA
+arst_n_i => deb_counter[11].ENA
+arst_n_i => deb_counter[10].ENA
+arst_n_i => deb_counter[9].ENA
+arst_n_i => deb_counter[8].ENA
+arst_n_i => deb_counter[7].ENA
+arst_n_i => deb_counter[6].ENA
+arst_n_i => deb_counter[5].ENA
+arst_n_i => deb_counter[4].ENA
+arst_n_i => deb_counter[3].ENA
+arst_n_i => deb_counter[2].ENA
+arst_n_i => deb_counter[1].ENA
 clk_i => deb_counter[0].CLK
 clk_i => deb_counter[1].CLK
 clk_i => deb_counter[2].CLK
@@ -67,6 +67,35 @@ clk_i => deb_sync_1.CLK
 clk_i => deb_sync_0.CLK
 din_i => deb_sync_0.DATAIN
 deb_o <= deb_o~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|design_top|edge_detect:edge_detect_inst
+clk_i => din_prev.CLK
+clk_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[0].CLK
+clk_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[1].CLK
+clk_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[2].CLK
+clk_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[3].CLK
+clk_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[4].CLK
+clk_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[5].CLK
+clk_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[6].CLK
+clk_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[7].CLK
+clk_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[8].CLK
+clk_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[9].CLK
+arst_n_i => din_prev.ALOAD
+arst_n_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[0].ACLR
+arst_n_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[1].ACLR
+arst_n_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[2].ACLR
+arst_n_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[3].ACLR
+arst_n_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[4].ACLR
+arst_n_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[5].ACLR
+arst_n_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[6].ACLR
+arst_n_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[7].ACLR
+arst_n_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[8].ACLR
+arst_n_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[9].ACLR
+din_i => din_prev.DATAIN
+din_i => din_prev.ADATA
+din_i => always0.IN1
+dpulse_o <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
 
 
 |design_top|uart_com:uart_com_inst

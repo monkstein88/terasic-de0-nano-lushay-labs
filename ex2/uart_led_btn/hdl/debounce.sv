@@ -24,12 +24,12 @@ always_ff @(negedge arst_n_i, posedge clk_i) begin
     deb_sync_0 <= 1'b0; // First stage of synchronization - assign '0' on reset and ...
     deb_sync_1 <= 1'b1; // ... for the second stage of synchronization - assign '1' on reset. Thus ensuring that, no matter the debouncer config, the two stages are different after reset, so that the counter logic will start working properly.
     deb_o <= DEBOUNCE_INIT; // But, for the output - initialize it to the specified initial value. This will ensure known (idle) state after reset, but also that, no matter what the initial value (type of polarity) is configured for the debouncer, and what the actual input value is actually incomming, ...
-    deb_counter <= '0; // ... its counter will always start from 0 and be counting the same ways, for the different configurations. So, after reset, the debouncer shall start outputting its preset initial value and it will hold it, till the time delay have passed - in order to change the output state.
+                            // ... its counter will always start from 0 and be counting the same ways, for the different configurations. So, after reset, the debouncer shall start outputting its preset initial value and it will hold it, till the time delay have passed - in order to change the output state.
   end else begin
     deb_sync_0 <= din_i; // First stage of synchronization
     deb_sync_1 <= deb_sync_0; // Second stage of synchronization
     if(deb_sync_1 != deb_sync_0) begin // if input changed, reset the counter
-      deb_counter <= '0; // Reset the counter
+      deb_counter <= '0; // Reset the counter. Note:  
     end else begin // Input is stable - increment the counter and/or update the debounced output 
       if(deb_counter == DEBOUNCE_CYCLES - 2) begin // Debounce time has elapsed. Note: -2 because of the two-stage synchronizer delay one clock cycle is already counted (witdrawn).
         deb_o <= deb_sync_1; // Update the debounced output

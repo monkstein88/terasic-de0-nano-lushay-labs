@@ -3,7 +3,7 @@ Timing Analyzer Summary
 ------------------------------------------------------------
 
 Type  : Slow 1200mV 85C Model Setup 'EXTCLK_i'
-Slack : 16.407
+Slack : 16.366
 TNS   : 0.000
 
 Type  : Slow 1200mV 85C Model Hold 'EXTCLK_i'
@@ -11,31 +11,31 @@ Slack : 0.343
 TNS   : 0.000
 
 Type  : Slow 1200mV 85C Model Minimum Pulse Width 'EXTCLK_i'
-Slack : 9.588
+Slack : 9.584
 TNS   : 0.000
 
 Type  : Slow 1200mV 0C Model Setup 'EXTCLK_i'
-Slack : 16.716
+Slack : 16.710
 TNS   : 0.000
 
 Type  : Slow 1200mV 0C Model Hold 'EXTCLK_i'
-Slack : 0.299
+Slack : 0.298
 TNS   : 0.000
 
 Type  : Slow 1200mV 0C Model Minimum Pulse Width 'EXTCLK_i'
-Slack : 9.593
+Slack : 9.592
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Setup 'EXTCLK_i'
-Slack : 18.015
+Slack : 17.980
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Hold 'EXTCLK_i'
-Slack : 0.179
+Slack : 0.178
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Minimum Pulse Width 'EXTCLK_i'
-Slack : 9.249
+Slack : 9.245
 TNS   : 0.000
 
 ------------------------------------------------------------

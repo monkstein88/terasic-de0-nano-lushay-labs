@@ -1,14 +1,14 @@
-Fitter Status : Successful - Sun Jan 25 22:32:51 2026
+Fitter Status : Successful - Sun Feb  8 01:34:38 2026
 Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Standard Edition
 Revision Name : uart_led_btn
 Top-level Entity Name : design_top
 Family : Cyclone IV E
 Device : EP4CE22F17C6
 Timing Models : Final
-Total logic elements : 230 / 22,320 ( 1 % )
-    Total combinational functions : 212 / 22,320 ( < 1 % )
-    Dedicated logic registers : 124 / 22,320 ( < 1 % )
-Total registers : 124
+Total logic elements : 238 / 22,320 ( 1 % )
+    Total combinational functions : 221 / 22,320 ( < 1 % )
+    Dedicated logic registers : 135 / 22,320 ( < 1 % )
+Total registers : 135
 Total pins : 13 / 154 ( 8 % )
 Total virtual pins : 0
 Total memory bits : 0 / 608,256 ( 0 % )
