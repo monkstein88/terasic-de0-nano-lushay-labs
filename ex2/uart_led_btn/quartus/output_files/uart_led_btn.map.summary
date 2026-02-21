@@ -1,10 +1,10 @@
-Analysis & Synthesis Status : Successful - Sun Feb  8 01:34:32 2026
+Analysis & Synthesis Status : Successful - Mon Feb  9 00:16:03 2026
 Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Standard Edition
 Revision Name : uart_led_btn
 Top-level Entity Name : design_top
 Family : Cyclone IV E
-Total logic elements : 253
-    Total combinational functions : 221
+Total logic elements : 251
+    Total combinational functions : 219
     Dedicated logic registers : 135
 Total registers : 135
 Total pins : 13

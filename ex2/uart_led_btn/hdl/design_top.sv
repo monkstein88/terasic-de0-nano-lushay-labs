@@ -48,8 +48,7 @@ debounce #(
 
 edge_detect #(
   .IN_EDGE_TYPE(1'b0), // Generate Edge Pulses: on Falling-edge input 
-  .OUT_PULSE_EXTEND(10), // Extend the Edge Pulses: for 10 CLK cycles
-  .OUT_PULSE_IGNORE_RST(1'b0) // IGNORES RST WHEN OUTPUTING PULSE: NO (do not ignore the reset) 
+  .OUT_PULSE_EXTEND(10) // Extend the Edge Pulses: for 10 CLK cycles
 ) edge_detect_inst (
   .clk_i(EXTCLK_i),
   .arst_n_i(arst_n),

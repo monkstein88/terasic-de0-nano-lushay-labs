@@ -81,7 +81,7 @@ clk_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[6].CLK
 clk_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[7].CLK
 clk_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[8].CLK
 clk_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[9].CLK
-arst_n_i => din_prev.ALOAD
+arst_n_i => din_prev.ACLR
 arst_n_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[0].ACLR
 arst_n_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[1].ACLR
 arst_n_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[2].ACLR
@@ -93,7 +93,6 @@ arst_n_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[7].ACLR
 arst_n_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[8].ACLR
 arst_n_i => OUT_EDGE_PULSE_EXTENDED.pulse_extend[9].ACLR
 din_i => din_prev.DATAIN
-din_i => din_prev.ADATA
 din_i => always0.IN1
 dpulse_o <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
 

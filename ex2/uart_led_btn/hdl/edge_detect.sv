@@ -5,8 +5,8 @@ module edge_detect
                                            // 0, 1 - edge detection generate single cycle pulse; 
                                            // >1 - pulse extended for 
   parameter logic    OUT_PULSE_IGNORE_RST = 1'b0 // Should an asserted RST (input) affect the output, while the output pulse is being generated:
-                                                 // 1 - reset has no effect on output pulse generation
-                                                 // 0 - reset will immediately terminate output pulse generation 
+                                                 // 1 - reset has no effect on output pulse generation, reset will be considered when edge pulses expire
+                                                 // 0 - reset will immediately terminate output pulse generation, 
 )
 (
   input  wire  clk_i,         // Clock input
@@ -16,7 +16,7 @@ module edge_detect
 );
 
 logic din_prev;
-logic rst_n_buf; // This signal must mimic the active state of 
+logic rst_n_buf; // This signal must mimic/copy the active state of the module's reset input - (active low)
 
 generate 
   
@@ -28,7 +28,7 @@ generate
       always_ff @(negedge rst_n_buf, posedge clk_i) begin 
         if(rst_n_buf != 1'b1) begin 
           pulse_extend <= '0; // No pulse out 
-          din_prev <= din_i;
+          din_prev <= 1'b0; // Init at 0, to avoid any possibe 'phantom' edge pulse generation, at power up if input is already low. 
         end else begin 
           din_prev <= din_i;
           // Edge detection logic directly here:
@@ -42,7 +42,7 @@ generate
       always_ff @(negedge rst_n_buf, posedge clk_i) begin 
         if(rst_n_buf != 1'b1) begin 
           pulse_extend <= '0; // No pulse out 
-          din_prev <= din_i;
+          din_prev <= 1'b1; // Init at 1, to avoid any possibe 'phantom' edge pulse generation, at power up if input is already high. 
         end else begin
           din_prev <= din_i;
           // Edge detection logic directly here:        
@@ -67,7 +67,7 @@ generate
       always_ff @(negedge rst_n_buf, posedge clk_i) begin 
         if(rst_n_buf != 1'b1) begin 
           pulse_reg <= 1'b0; // No pulse out 
-          din_prev <= din_i;
+          din_prev <=  1'b0; // Init at 0, to avoid any possibe 'phantom' edge pulse generation, at power up if input is already low. 
         end else begin 
           din_prev <= din_i;
           // Edge detection logic directly here:
@@ -81,7 +81,7 @@ generate
       always_ff @(negedge rst_n_buf, posedge clk_i) begin 
         if(rst_n_buf != 1'b1) begin 
           pulse_reg <= 1'b0; // No pulse out 
-          din_prev <= din_i;
+          din_prev <= 1'b1; // Init at 1, to avoid any possibe 'phantom' edge pulse generation, at power up if input is already high. 
         end else begin  
           din_prev <= din_i;
           // Edge detection logic directly here:
