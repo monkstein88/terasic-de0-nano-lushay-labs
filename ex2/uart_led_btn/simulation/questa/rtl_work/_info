@@ -12,10 +12,10 @@ Z0 !s99 nomlopt
 cModel Technology
 Z1 dC:/Users/MonkPC/workspaces/FPGA/Altera/CycloneIV/DE0-NANO/terasic-de0-nano-lushay-labs/ex2/uart_led_btn/simulation/questa
 T_opt
-!s110 1769363222
-V9@Rdan:3i]5kj5VI>c0^R1
-04 11 4 work debounce_tb fast 0
-=1-b44506c67a11-69765716-82-d3e8
+!s110 1771800035
+Vz6_IA><=@`hkhTcTZ7?8V0
+04 14 4 work edge_detect_tb fast 0
+=1-b44506c67a11-699b85e3-db-10a34
 R0
 !s12f OEM100
 !s12b OEM100
@@ -25,15 +25,15 @@ Z2 tCvgOpt 0
 n@_opt
 OL;O;2024.1;79
 vdebounce
-Z3 2../../hdl/debounce.sv|../../hdl/design_top.sv|../../hdl/reset_sync.sv|../../hdl/uart_com.sv
+Z3 2../../hdl/debounce.sv|../../hdl/design_top.sv|../../hdl/edge_detect.sv|../../hdl/reset_sync.sv|../../hdl/uart_com.sv
 Z4 DXx6 sv_std 3 std 0 22 9oUSJO;AeEaW`l:M@^WG92
-Z5 !s110 1769363221
+Z5 !s110 1771800034
 !i10b 1
-!s100 zS>PLiI2_l3Tkf>[09`Vk1
-IY2jUMfoDb?WBRWEF^ORE?1
+!s100 ;eGTNG7oJbWbB7H@V2H?93
+I8[mP3fHkl6lScjhZKmAb]2
 S1
 R1
-w1769363209
+w1769728747
 8../../hdl/debounce.sv
 F../../hdl/debounce.sv
 !i122 0
@@ -43,15 +43,15 @@ Z7 OL;L;2024.1;79
 r1
 !s85 0
 31
-Z8 !s108 1769363221.000000
-Z9 !s107 ../../hdl/uart_com.sv|../../hdl/reset_sync.sv|../../hdl/design_top.sv|../../hdl/debounce.sv|
-Z10 !s90 -reportprogress|300|-sv|-work|work|+incdir+../../hdl/|../../hdl/debounce.sv|../../hdl/design_top.sv|../../hdl/reset_sync.sv|../../hdl/uart_com.sv|
+Z8 !s108 1771800034.000000
+Z9 !s107 ../../hdl/uart_com.sv|../../hdl/reset_sync.sv|../../hdl/edge_detect.sv|../../hdl/design_top.sv|../../hdl/debounce.sv|
+Z10 !s90 -reportprogress|300|-sv|-work|work|+incdir+../../hdl/|../../hdl/debounce.sv|../../hdl/design_top.sv|../../hdl/edge_detect.sv|../../hdl/reset_sync.sv|../../hdl/uart_com.sv|
 !i113 0
 Z11 o-sv -work work -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
 Z12 !s92 -sv -work work +incdir+../../hdl/ -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
 R2
 vdebounce_tb
-Z13 2../../hdl_tb/debounce_tb.sv|../../hdl_tb/design_top_tb.sv|../../hdl_tb/reset_sync_tb.sv
+Z13 2../../hdl_tb/debounce_tb.sv|../../hdl_tb/design_top_tb.sv|../../hdl_tb/edge_detect_tb.sv|../../hdl_tb/reset_sync_tb.sv|../../hdl_tb/uart_comm_tb.sv
 R4
 R5
 !i10b 1
@@ -70,8 +70,8 @@ r1
 !s85 0
 31
 R8
-Z14 !s107 ../../hdl_tb/reset_sync_tb.sv|../../hdl_tb/design_top_tb.sv|../../hdl_tb/debounce_tb.sv|
-Z15 !s90 -reportprogress|300|-sv|-work|work|+incdir+../../hdl_tb/|../../hdl_tb/debounce_tb.sv|../../hdl_tb/design_top_tb.sv|../../hdl_tb/reset_sync_tb.sv|
+Z14 !s107 ../../hdl_tb/uart_comm_tb.sv|../../hdl_tb/reset_sync_tb.sv|../../hdl_tb/edge_detect_tb.sv|../../hdl_tb/design_top_tb.sv|../../hdl_tb/debounce_tb.sv|
+Z15 !s90 -reportprogress|300|-sv|-work|work|+incdir+../../hdl_tb/|../../hdl_tb/debounce_tb.sv|../../hdl_tb/design_top_tb.sv|../../hdl_tb/edge_detect_tb.sv|../../hdl_tb/reset_sync_tb.sv|../../hdl_tb/uart_comm_tb.sv|
 !i113 0
 R11
 Z16 !s92 -sv -work work +incdir+../../hdl_tb/ -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
@@ -81,13 +81,39 @@ R3
 R4
 R5
 !i10b 1
-!s100 `<0?ULU[K8[Wcfj_oL19i2
-I:6VHSMZ`b?bc3iSXW8I5<2
+!s100 CA7mW2BQjUdZY;2@?@Inc0
+I;lM>WlIW6J6=RZbeoeaMH1
 S1
 R1
-w1769299063
+w1770586708
 8../../hdl/design_top.sv
 F../../hdl/design_top.sv
+!i122 0
+L0 1 106
+R6
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 0
+R11
+R12
+R2
+vedge_detect
+R3
+R4
+R5
+!i10b 1
+!s100 lh9DMURNYanebFL1?X@Q@1
+II;8]jG;V@^I::o3mf>A1^1
+S1
+R1
+w1771790667
+8../../hdl/edge_detect.sv
+F../../hdl/edge_detect.sv
 !i122 0
 L0 1 94
 R6
@@ -101,6 +127,32 @@ R10
 !i113 0
 R11
 R12
+R2
+vedge_detect_tb
+R13
+R4
+R5
+!i10b 1
+!s100 R9b[z<a=LhC_5^Eh@F`PB0
+IH@c6AL4R8jG6[dPa3X^F>0
+S1
+R1
+w1771799995
+8../../hdl_tb/edge_detect_tb.sv
+F../../hdl_tb/edge_detect_tb.sv
+!i122 1
+L0 4 216
+R6
+R7
+r1
+!s85 0
+31
+R8
+R14
+R15
+!i113 0
+R11
+R16
 R2
 vreset_sync
 R3
@@ -137,7 +189,7 @@ R5
 IL0K7Ao8_]jML91Z__NDN72
 S1
 R1
-w1769272085
+w1771608752
 8../../hdl_tb/reset_sync_tb.sv
 F../../hdl_tb/reset_sync_tb.sv
 !i122 1
@@ -159,11 +211,11 @@ R3
 R4
 R5
 !i10b 1
-!s100 8TM=3WX5eVkTBilBI:L<J2
-IQXHZP=i:8HD7V<iN5E=EM1
+!s100 1mI17SR01E=MO97z?U<Ad1
+IFX`GD:<SCi:QLGN?S_?;R3
 S1
 R1
-w1769362278
+w1769373068
 8../../hdl/uart_com.sv
 F../../hdl/uart_com.sv
 !i122 0
@@ -179,4 +231,30 @@ R10
 !i113 0
 R11
 R12
+R2
+vuart_com_tb
+R13
+R4
+R5
+!i10b 1
+!s100 kiongT544=JP78d^Og_1[0
+I9P:N@aU1<0W^N^22T:0221
+S1
+R1
+w1769366656
+8../../hdl_tb/uart_comm_tb.sv
+F../../hdl_tb/uart_comm_tb.sv
+!i122 1
+L0 10 357
+R6
+R7
+r1
+!s85 0
+31
+R8
+R14
+R15
+!i113 0
+R11
+R16
 R2
